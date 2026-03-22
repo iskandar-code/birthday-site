@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С днём рождения, Фера!</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#FBC2EB,#FEE140);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+.screen { display:none; position:absolute; max-width:400px; padding:20px; }
+.active { display:block; }
+
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+}
+
+.confetti {
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="s1" class="screen active">
+  <h1>С днём рождения, Фера! 🥳</h1>
+  <p>Небольшой сюрприз для тебя 💛</p>
+  <button onclick="start()">Открыть</button>
+</div>
+
+<div id="s2" class="screen">
+  <p id="text"></p>
+  <br>
+  <button onclick="prev()">Назад</button>
+  <button onclick="next()">Дальше</button>
+</div>
+
+<div id="s3" class="screen">
+  <h2>С днём рождения ещё раз 💫</h2>
+  <p>Пусть этот день будет классным 🎉</p>
+  <button onclick="restart()">Сначала</button>
+</div>
+
+<script>
+const pages=[
+"Я хотел поздравить тебя не совсем обычно",
+"Поэтому сделал небольшой сюрприз",
+"Надеюсь тебе будет приятно 🙂",
+"Пусть сегодня будет много улыбок",
+"И просто хороший день"
+];
+
+let i=0;
+
+function start(){
+  s1.classList.remove("active");
+  s2.classList.add("active");
+  text.innerText=pages[i];
+}
+
+function next(){
+  if(i<pages.length-1){
+    i++;
+    text.innerText=pages[i];
+  } else {
+    s2.classList.remove("active");
+    s3.classList.add("active");
+    boom();
+  }
+}
+
+function prev(){
+  if(i>0){
+    i--;
+    text.innerText=pages[i];
+  }
+}
+
+function restart(){
+  s3.classList.remove("active");
+  s1.classList.add("active");
+}
+
+function boom(){
+  for(let j=0;j<300;j++){
+    let d=document.createElement("div");
+    d.className="confetti";
+    d.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    d.style.left="50%";
+    d.style.top="50%";
+    document.body.appendChild(d);
+
+    let x=(Math.random()-0.5)*600;
+    let y=(Math.random()-0.5)*600;
+
+    d.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${x}px,${y}px)`,opacity:0}
+    ],{duration:2000});
+
+    setTimeout(()=>d.remove(),2000);
+  }
+}
+</script>
+
+</body>
+</html>
